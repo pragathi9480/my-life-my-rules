@@ -59,6 +59,20 @@ Build for production:
 npm run build
 ```
 
+## Automated Checks
+
+GitHub Actions runs the type check, core tests, and production build on pushes to
+`main` and `devops-setup`, and on pull requests targeting `main`.
+
+Run the same checks locally:
+
+```bash
+npm ci
+npm run lint
+npm test
+npm run build
+```
+
 ---
 
 ## Free Deployment on Vercel (via GitHub)
@@ -66,14 +80,8 @@ npm run build
 This project includes `vercel.json` for SPA routing and builds cleanly with Vite (`dist/`).
 
 1. **Push your code to GitHub:**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: MY LIFE, MY RULES"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/my-life-my-rules.git
-   git push -u origin main
-   ```
+   - This project already uses `pragathi9480/my-life-my-rules`; keep the existing `origin` remote and `devops-setup` branch.
+   - After reviewing and committing your changes, push the branch with `git push -u origin devops-setup`.
 2. **Connect to Vercel:**
    - Go to [https://vercel.com](https://vercel.com) and sign in with GitHub.
    - Click **Add New → Project** and import your `my-life-my-rules` repository.
